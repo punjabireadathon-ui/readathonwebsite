@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ਪੰਜਾਬੀ Read-A-Thon | Readers 'r' Leaders</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --saffron:#FF6B00;--gold:#FFB800;--midnight:#0A0A1A;--navy:#0D1B3E;
+  --text-light:#F5ECD7;--green:#1A6B3C;--light-green:#2D9B5A;
+  --bg:#f7f3ee;--bg2:#fff;--bg3:#fffaf5;
+  --card-bg:#fff;--card-border:rgba(255,107,0,0.25);
+  --text:#1a1000;--text-muted:rgba(30,20,0,0.65);--text-dim:rgba(30,20,0,0.35);
+  --nav-bg:rgba(26,35,126,0.97);--footer-bg:#1d0256;
+  --input-bg:#fff;--input-border:rgba(255,107,0,0.35);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background 0.3s,color 0.3s;}
+
+/* PAGES */
+.page{display:none;min-height:100vh;padding-top:64px;}
+.page.active{display:block;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 1.25rem;height:64px;background:var(--nav-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--card-border);gap:0.5rem;}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1rem;font-weight:900;cursor:pointer;background:linear-gradient(90deg,var(--gold),#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap;flex-shrink:0;}
+.nav-links{display:flex;gap:0.15rem;list-style:none;flex-wrap:nowrap;align-items:center;}
+.nav-links a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:0.8rem;padding:0.35rem 0.6rem;border-radius:20px;transition:all 0.2s;cursor:pointer;white-space:nowrap;}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);background:rgba(255,107,0,0.1);}
+.nav-links a.nav-join{background:linear-gradient(135deg,var(--saffron),var(--gold));color:#0A0A1A !important;font-weight:700;}
+.nav-links a.nav-join:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(255,107,0,0.4);}
+.nav-right{display:flex;align-items:center;gap:0.5rem;flex-shrink:0;}
+.theme-toggle{background:none;border:1px solid var(--card-border);border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0;}
+.theme-toggle:hover{border-color:var(--saffron);background:rgba(0, 255, 247, 0.1);}
+.hamburger{display:none;background:none;border:none;cursor:pointer;font-size:1.3rem;color:var(--text);padding:0.25rem;}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;background:var(--nav-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--card-border);z-index:199;padding:1rem;flex-direction:column;gap:0.5rem;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:0.95rem;padding:0.6rem 1rem;border-radius:12px;cursor:pointer;transition:all 0.2s;}
+.mobile-menu a:hover,.mobile-menu a.active{color:var(--gold);background:rgba(255,107,0,0.1);}
+.mobile-menu a.nav-join{background:linear-gradient(135deg,var(--saffron),var(--gold));color:#0A0A1A !important;font-weight:700;text-align:center;}
+@media(max-width:750px){.nav-links{display:none;}.hamburger{display:flex;}}
+
+/* HERO */
+.hero{min-height:calc(100vh - 64px);background:linear-gradient(135deg,#eaeaf0 0%,#f7efeb 40%,#cdcde7 100%);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:2rem;}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 10% 20%,rgba(255,184,0,0.6) 0%,transparent 100%),radial-gradient(1px 1px at 30% 60%,rgba(255,255,255,0.4) 0%,transparent 100%),radial-gradient(2px 2px at 70% 15%,rgba(255,107,0,0.5) 0%,transparent 100%),radial-gradient(1px 1px at 85% 75%,rgba(255,255,255,0.3) 0%,transparent 100%),radial-gradient(1.5px 1.5px at 50% 85%,rgba(255,184,0,0.4) 0%,transparent 100%);animation:twinkle 4s ease-in-out infinite alternate;}
+@keyframes twinkle{from{opacity:0.6;}to{opacity:1;}}
+.arc{position:absolute;border-radius:50%;border:1px solid rgba(255,107,0,0.15);animation:spin 30s linear infinite;}
+.arc-1{width:600px;height:600px;top:-200px;left:-200px;}
+.arc-2{width:400px;height:400px;bottom:-100px;right:-100px;animation-direction:reverse;animation-duration:20s;border-color:rgba(255,184,0,0.1);}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.hero-badge{display:inline-block;background:linear-gradient(90deg,var(--saffron),var(--gold));color:#0A0A1A;font-weight:700;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;padding:0.45rem 1.4rem;border-radius:100px;margin-bottom:1.5rem;animation:fadeDown 0.8s ease both;}
+.hero-punjabi{font-family:'Playfair Display',serif;font-size:clamp(3rem,10vw,8rem);font-weight:900;line-height:1.2;background:linear-gradient(135deg,#fff 0%,var(--gold) 50%,var(--saffron) 100%);background:linear-gradient(135deg,var(--gold) 0%,var(--saffron) 50%,#FF3D00 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fadeDown 0.8s 0.2s ease both;position:relative;z-index:1;}
+.hero-subtitle{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,5vw,4rem);letter-spacing:0.12em;color:#6c0606;margin-top:0.5rem;animation:fadeDown 0.8s 0.4s ease both;}
+.hero-tagline{font-size:1.1rem;font-style:italic;font-family:'Playfair Display',serif;color:var(--gold);margin-top:1rem;animation:fadeDown 0.8s 0.6s ease both;}
+.hero-divider{width:80px;height:3px;background:linear-gradient(90deg,var(--saffron),var(--gold));margin:2rem auto;animation:fadeDown 0.8s 0.7s ease both;}
+.hero-cta{display:inline-block;background:linear-gradient(135deg,var(--saffron),var(--gold));color:#0A0A1A;font-weight:700;font-size:1rem;letter-spacing:0.05em;padding:1rem 2.5rem;border-radius:100px;text-decoration:none;cursor:pointer;margin-top:0.5rem;animation:fadeDown 0.8s 0.9s ease both;box-shadow:0 8px 30px rgba(255,107,0,0.4);transition:transform 0.2s,box-shadow 0.2s;}
+.hero-cta:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(255,107,0,0.5);}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.35);animation:bounce 2s ease-in-out infinite;}
+.scroll-hint::after{content:'';display:block;width:1px;height:36px;background:linear-gradient(to bottom,rgba(255,107,0,0.6),transparent);}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(8px);}}
+
+/* MARQUEE */
+.marquee-strip{background:linear-gradient(90deg,var(--saffron),var(--gold),var(--saffron));padding:0.7rem 0;overflow:hidden;white-space:nowrap;}
+.marquee-inner{display:inline-block;animation:marquee 22s linear infinite;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.15em;color:#0A0A1A;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* SECTIONS */
+section{padding:4rem 1.5rem;}
+.section-label{font-size:0.68rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--saffron);margin-bottom:0.75rem;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,3rem);font-weight:900;line-height:1.1;color:var(--text);margin-bottom:1.25rem;}
+.section-title span{background:linear-gradient(90deg,var(--saffron),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.section-body{font-size:1rem;line-height:1.8;color:var(--text-muted);max-width:560px;}
+.container{max-width:1100px;margin:0 auto;}
+
+/* HOW */
+.how{background:var(--bg2);}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.25rem;margin-top:2.5rem;}
+.step-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:1.75rem 1.5rem;position:relative;overflow:hidden;transition:transform 0.3s,border-color 0.3s;}
+.step-card:hover{transform:translateY(-5px);border-color:rgba(255,107,0,0.5);}
+.step-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--saffron),var(--gold));}
+.step-num{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;line-height:1;background:linear-gradient(135deg,rgba(255,107,0,0.25),rgba(255,184,0,0.15));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.75rem;}
+.step-icon{font-size:1.8rem;margin-bottom:0.6rem;}
+.step-title{font-weight:700;font-size:1rem;color:var(--text);margin-bottom:0.4rem;}
+.step-desc{font-size:0.88rem;color:var(--text-muted);line-height:1.65;}
+
+/* HIGHLIGHTS */
+.highlights{background:var(--bg);}
+.highlights-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem;margin-top:2.5rem;}
+.highlight-card{background:var(--card-bg);border:1px solid rgba(45,155,90,0.2);border-radius:20px;padding:1.75rem;display:flex;gap:1.1rem;align-items:flex-start;transition:transform 0.3s,box-shadow 0.3s;}
+.highlight-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(45,155,90,0.12);}
+.highlight-icon{font-size:2rem;flex-shrink:0;background:rgba(255,107,0,0.08);width:52px;height:52px;border-radius:13px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,107,0,0.15);}
+.highlight-title{font-weight:700;color:var(--text);margin-bottom:0.35rem;}
+.highlight-desc{font-size:0.88rem;color:var(--text-muted);line-height:1.65;}
+
+/* REWARDS */
+.rewards{background:var(--bg2);}
+.rewards-flex{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2.5rem;}
+.reward-card{flex:1 1 190px;border-radius:20px;padding:1.75rem 1.5rem;text-align:center;transition:transform 0.3s;}
+.reward-card:hover{transform:scale(1.04);}
+.reward-card.gold-tier{background:var(--card-bg);border:1px solid rgba(255,184,0,0.35);}
+.reward-card.silver-tier{background:var(--card-bg);border:1px solid rgba(180,190,220,0.25);}
+.reward-card.bronze-tier{background:var(--card-bg);border:1px solid rgba(200,120,60,0.25);}
+.reward-emoji{font-size:2.75rem;margin-bottom:0.7rem;}
+.reward-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.1em;color:var(--text);margin-bottom:0.4rem;}
+.reward-desc{font-size:0.84rem;color:var(--text-muted);line-height:1.55;}
+
+/* STATS */
+.stats-bar{background:var(--card-bg);border-top:1px solid var(--card-border);border-bottom:1px solid var(--card-border);padding:2.25rem 1.5rem;}
+.stats-inner{max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:2.5rem;text-align:center;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.75rem;background:linear-gradient(90deg,var(--saffron),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;}
+.stat-label{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-dim);margin-top:0.2rem;}
+
+/* CERT */
+.certificate-section{background:var(--bg3);text-align:center;}
+.cert-box{display:inline-block;border:2px solid rgba(255,184,0,0.35);border-radius:24px;padding:2.5rem 3rem;position:relative;max-width:580px;margin-top:2rem;}
+.cert-box::before,.cert-box::after{content:'✦';position:absolute;color:var(--gold);font-size:1.3rem;}
+.cert-box::before{top:1rem;left:1.5rem;}.cert-box::after{bottom:1rem;right:1.5rem;}
+.cert-title{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--gold);margin-bottom:1rem;}
+.cert-desc{color:var(--text-muted);line-height:1.8;font-size:0.95rem;}
+
+/* LINKTREE */
+.linktree-section{background:var(--bg);text-align:center;}
+.linktree-card{max-width:480px;margin:1.75rem auto 0;background:var(--card-bg);border:1px solid var(--card-border);border-radius:24px;padding:2.25rem 2rem;}
+.linktree-icon{font-size:2.75rem;margin-bottom:0.9rem;}
+.linktree-text{color:var(--text-muted);margin-bottom:1.4rem;font-size:0.92rem;line-height:1.7;}
+.linktree-btn{display:inline-block;background:linear-gradient(135deg,var(--saffron),var(--gold));color:#0A0A1A;font-weight:700;font-size:0.95rem;padding:0.85rem 2rem;border-radius:100px;text-decoration:none;box-shadow:0 8px 24px rgba(255,107,0,0.3);transition:transform 0.2s,box-shadow 0.2s;}
+.linktree-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,107,0,0.4);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.live-dot{display:inline-block;width:7px;height:7px;background:#00e676;border-radius:50%;margin-right:5px;animation:pulse 1.5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,230,118,0.5);}50%{box-shadow:0 0 0 7px rgba(0,230,118,0);}}
+
+/* READINGS PAGE */
+.page-inner-header{background:var(--bg3);padding:2.75rem 1.5rem 2rem;text-align:center;border-bottom:1px solid var(--card-border);}
+.readings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.25rem;padding:2rem 1.5rem;max-width:1100px;margin:0 auto;}
+.reading-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:20px;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;}
+.reading-card:hover{transform:translateY(-5px);box-shadow:0 18px 45px rgba(255,107,0,0.12);border-color:rgba(255,107,0,0.45);}
+.reading-card-top{background:linear-gradient(135deg,rgba(255,107,0,0.1),rgba(255,184,0,0.06));padding:1.25rem 1.5rem;display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--card-border);}
+.reading-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;background:linear-gradient(135deg,var(--saffron),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;}
+.reading-badge{font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;background:rgba(255,107,0,0.12);color:var(--saffron);padding:0.2rem 0.6rem;border-radius:100px;border:1px solid rgba(255,107,0,0.25);}
+.compulsory-badge{background:rgba(255,184,0,0.15);color:var(--gold);border-color:rgba(255,184,0,0.35);}
+.reading-card-body{padding:1.1rem 1.5rem 1.4rem;}
+.reading-title{font-weight:700;color:var(--text);font-size:0.98rem;margin-bottom:0.25rem;line-height:1.4;}
+.reading-author{font-size:0.78rem;color:var(--text-dim);margin-bottom:0.7rem;}
+.reading-time{display:inline-flex;align-items:center;gap:0.25rem;font-size:0.72rem;color:var(--text-muted);background:rgba(255,255,255,0.05);padding:0.18rem 0.55rem;border-radius:100px;margin-bottom:0.9rem;}
+.reading-card-actions{display:flex;gap:0.6rem;flex-wrap:wrap;}
+.btn-dl{flex:1;display:flex;align-items:center;justify-content:center;gap:0.35rem;background:linear-gradient(135deg,var(--saffron),var(--gold));color:#0A0A1A;font-weight:700;font-size:0.82rem;padding:0.55rem 0.9rem;border-radius:10px;text-decoration:none;transition:transform 0.2s,box-shadow 0.2s;border:none;cursor:pointer;}
+.btn-dl:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(255,107,0,0.3);}
+.btn-quiz{flex:1;display:flex;align-items:center;justify-content:center;gap:0.35rem;background:transparent;color:var(--saffron);font-weight:600;font-size:0.82rem;padding:0.55rem 0.9rem;border-radius:10px;border:1px solid rgba(255,107,0,0.35);text-decoration:none;transition:all 0.2s;cursor:pointer;}
+.btn-quiz:hover{background:rgba(255,107,0,0.08);border-color:var(--saffron);}
+.no-readings{text-align:center;padding:3rem;color:var(--text-dim);font-size:0.95rem;}
+
+/* ADMIN */
+.admin-bar{background:rgba(255,107,0,0.07);border:1px dashed rgba(255,107,0,0.3);border-radius:14px;margin:1rem 1.5rem;padding:0.75rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:1100px;margin-left:auto;margin-right:auto;}
+.admin-bar span{font-size:0.82rem;color:var(--saffron);}
+.btn-sm{background:linear-gradient(135deg,var(--saffron),var(--gold));color:#0A0A1A;font-weight:700;font-size:0.8rem;padding:0.4rem 1rem;border-radius:8px;border:none;cursor:pointer;transition:transform 0.2s;}
+.btn-sm:hover{transform:translateY(-1px);}
+.btn-sm-outline{background:transparent;color:var(--saffron);font-weight:600;font-size:0.8rem;padding:0.4rem 1rem;border-radius:8px;border:1px solid rgba(255,107,0,0.4);cursor:pointer;transition:all 0.2s;}
+.btn-sm-outline:hover{background:rgba(255,107,0,0.1);}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:500;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--card-border);border-radius:24px;padding:2rem;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;}
+.modal h3{font-family:'Playfair Display',serif;color:var(--gold);margin-bottom:1.5rem;font-size:1.25rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem;margin-bottom:0.9rem;}
+.form-group{display:flex;flex-direction:column;gap:0.35rem;}
+.form-group label{font-size:0.75rem;color:var(--text-muted);letter-spacing:0.04em;}
+.form-group input,.form-group select{background:var(--input-bg);border:1px solid var(--input-border);border-radius:10px;padding:0.55rem 0.85rem;color:var(--text);font-size:0.88rem;font-family:'DM Sans',sans-serif;transition:border-color 0.2s;outline:none;}
+.form-group input:focus,.form-group select:focus{border-color:var(--saffron);}
+.form-group input::placeholder{color:var(--text-dim);}
+.modal-actions{display:flex;gap:0.75rem;margin-top:1.25rem;justify-content:flex-end;}
+.btn-cancel{background:transparent;color:var(--text-muted);font-size:0.88rem;padding:0.55rem 1.25rem;border-radius:10px;border:1px solid var(--card-border);cursor:pointer;}
+.btn-save{background:linear-gradient(135deg,var(--saffron),var(--gold));color:#0A0A1A;font-weight:700;font-size:0.88rem;padding:0.55rem 1.5rem;border-radius:10px;border:none;cursor:pointer;transition:transform 0.2s;}
+.btn-save:hover{transform:translateY(-1px);}
+@media(max-width:500px){.form-row{grid-template-columns:1fr;}}
+
+/* LOGIN MODAL */
+.login-modal{background:var(--bg2);border:1px solid var(--card-border);border-radius:24px;padding:2.25rem;width:100%;max-width:380px;}
+.login-modal h3{font-family:'Playfair Display',serif;color:var(--gold);margin-bottom:0.5rem;font-size:1.4rem;text-align:center;}
+.login-modal p{text-align:center;color:var(--text-muted);font-size:0.85rem;margin-bottom:1.5rem;}
+.login-field{display:flex;flex-direction:column;gap:0.35rem;margin-bottom:1rem;}
+.login-field label{font-size:0.78rem;color:var(--text-muted);}
+.login-field input{background:var(--input-bg);border:1px solid var(--input-border);border-radius:10px;padding:0.65rem 0.9rem;color:var(--text);font-size:0.9rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s;}
+.login-field input:focus{border-color:var(--saffron);}
+.login-error{color:#ff4444;font-size:0.8rem;text-align:center;margin-bottom:0.75rem;display:none;}
+.btn-login{width:100%;background:linear-gradient(135deg,var(--saffron),var(--gold));color:#0A0A1A;font-weight:700;font-size:0.95rem;padding:0.75rem;border-radius:12px;border:none;cursor:pointer;margin-top:0.5rem;transition:transform 0.2s,box-shadow 0.2s;}
+.btn-login:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,107,0,0.35);}
+.btn-login-cancel{width:100%;background:transparent;color:var(--text-muted);font-size:0.85rem;padding:0.5rem;border:none;cursor:pointer;margin-top:0.5rem;}
+
+/* INSTRUCTIONS */
+.inst-grid{max-width:780px;margin:1.75rem auto;padding:0 1.5rem 2.5rem;display:flex;flex-direction:column;gap:0.9rem;}
+.inst-item{display:flex;gap:1.1rem;align-items:flex-start;background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:1.1rem 1.4rem;transition:border-color 0.2s;}
+.inst-item:hover{border-color:rgba(255,107,0,0.4);}
+.inst-num{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;line-height:1;background:linear-gradient(135deg,var(--saffron),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;min-width:28px;flex-shrink:0;}
+.inst-punjabi{font-size:0.97rem;color:var(--text);font-weight:600;margin-bottom:0.25rem;line-height:1.5;}
+.inst-english{font-size:0.82rem;color:var(--text-muted);line-height:1.55;}
+.inst-highlight{color:var(--gold);font-weight:600;}
+.inst-note{background:linear-gradient(135deg,rgba(255,107,0,0.07),rgba(255,184,0,0.03));border:1px solid rgba(255,184,0,0.18);border-radius:12px;padding:0.9rem 1.1rem;max-width:780px;margin:0 auto 2rem;font-size:0.83rem;color:var(--text-muted);line-height:1.65;}
+
+/* REGISTRATION & FEEDBACK IFRAME */
+.iframe-page{background:var(--bg);}
+.iframe-container{max-width:860px;margin:0 auto;padding:1.5rem 1.5rem 3rem;}
+.iframe-wrap{border-radius:20px;overflow:hidden;border:1px solid var(--card-border);box-shadow:0 20px 60px rgba(0,0,0,0.3);background:#fff;position:relative;width:100%;}
+.iframe-wrap iframe{width:100%;display:block;border:none;}
+
+/* FOOTER */
+footer{background:var(--footer-bg);padding:3rem 1.5rem 1.5rem;}
+.footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,107,0,0.15);}
+.footer-brand .footer-logo{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;background:linear-gradient(90deg,var(--saffron),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.5rem;}
+.footer-brand p{font-size:0.82rem;color:rgba(245,236,215,0.4);line-height:1.65;}
+.footer-col h4{font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--saffron);margin-bottom:1rem;}
+.footer-col a,.footer-col p{display:block;font-size:0.85rem;color:rgba(245,236,215,0.5);text-decoration:none;margin-bottom:0.5rem;transition:color 0.2s;cursor:pointer;}
+.footer-col a:hover{color:var(--gold);}
+.social-links{display:flex;gap:0.75rem;margin-top:0.25rem;}
+.social-btn{display:flex;align-items:center;gap:0.4rem;font-size:0.82rem;color:rgba(245,236,215,0.5);text-decoration:none;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);padding:0.4rem 0.85rem;border-radius:100px;transition:all 0.2s;}
+.social-btn:hover{color:#fff;border-color:rgba(255,107,0,0.4);background:rgba(255,107,0,0.1);}
+.footer-bottom{max-width:1100px;margin:1.25rem auto 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;}
+.footer-copy{font-size:0.75rem;color:rgba(245,236,215,0.2);}
+.footer-admin-btn{font-size:0.72rem;color:rgba(245,236,215,0.25);background:none;border:1px solid rgba(255,255,255,0.08);padding:0.3rem 0.75rem;border-radius:100px;cursor:pointer;transition:all 0.2s;}
+.footer-admin-btn:hover{color:var(--saffron);border-color:rgba(255,107,0,0.3);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">ਪੰਜਾਬੀ Read-A-Thon</div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+    <li><a onclick="showPage('readings')" id="nav-readings">Readings</a></li>
+    <li><a onclick="showPage('instructions')" id="nav-instructions">Instructions</a></li>
+    <li><a onclick="showPage('feedback')" id="nav-feedback">Feedback</a></li>
+    <li><a onclick="showPage('register')" id="nav-register" class="nav-join">Join Now</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="hamburger" onclick="toggleMobileMenu()">☰</button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a onclick="showPage('home');closeMobile()" id="mob-home" class="active">🏠 Home</a>
+  <a onclick="showPage('readings');closeMobile()" id="mob-readings">📖 Readings</a>
+  <a onclick="showPage('instructions');closeMobile()" id="mob-instructions">📋 Instructions</a>
+  <a onclick="showPage('feedback');closeMobile()" id="mob-feedback">💬 Feedback</a>
+  <a onclick="showPage('register');closeMobile()" id="mob-register" class="nav-join">Join Now</a>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="login-modal">
+  <div class="login-modal">
+    <h3>🔐 Admin Login</h3>
+    <p>Enter your credentials to access admin features</p>
+    <div class="login-field"><label>Username</label><input type="text" id="login-user" placeholder="Username" autocomplete="off"></div>
+    <div class="login-field"><label>Password</label><input type="password" id="login-pass" placeholder="Password"></div>
+    <div class="login-error" id="login-error">❌ Invalid credentials. Please try again.</div>
+    <button class="btn-login" onclick="doLogin()">Login</button>
+    <button class="btn-login-cancel" onclick="closeLoginModal()">Cancel</button>
+  </div>
+</div>
+
+<!-- ADD/EDIT READING MODAL -->
+<div class="modal-overlay" id="reading-modal">
+  <div class="modal">
+    <h3 id="modal-title">📁 Add New Reading</h3>
+    <div class="form-row">
+      <div class="form-group"><label>Reading Number</label><input type="number" id="r-num" placeholder="e.g. 3" min="1" max="20"></div>
+      <div class="form-group"><label>Reading Time</label><input type="text" id="r-time" placeholder="e.g. 9 min"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group" style="grid-column:1/-1"><label>Title (Punjabi/English)</label><input type="text" id="r-title" placeholder="ਸ਼ੁਕਰਾਨਾ ਦੀ ਜਾਂਚ"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group" style="grid-column:1/-1"><label>Author</label><input type="text" id="r-author" placeholder="ਡਾ. ਜਸਵੰਤ ਸਿੰਘ ਨੇਕੀ"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group" style="grid-column:1/-1"><label>PDF Download URL (Google Drive / direct link)</label><input type="text" id="r-pdf" placeholder="https://drive.google.com/..."></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group" style="grid-column:1/-1"><label>Quiz Form URL</label><input type="text" id="r-quiz" placeholder="https://forms.google.com/..."></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Compulsory?</label>
+        <select id="r-compulsory"><option value="false">No</option><option value="true">Yes (1, 6, 11, 16)</option></select>
+      </div>
+    </div>
+    <input type="hidden" id="r-edit-index" value="-1">
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeReadingModal()">Cancel</button>
+      <button class="btn-save" onclick="saveReading()">Save Reading</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HOME PAGE ══ -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="stars"></div><div class="arc arc-1"></div><div class="arc arc-2"></div>
+    <div class="hero-badge">🌟 World's First &nbsp;•&nbsp; <span class="live-dot"></span>Now Live</div>
+    <h1 class="hero-punjabi">ਪੰਜਾਬੀ<br>Read-A-Thon</h1>
+    <p class="hero-subtitle">Readers &lsquo;r&rsquo; Leaders</p>
+    <p class="hero-tagline">Start reading. Start leading.</p>
+    <div class="hero-divider"></div>
+    <span class="hero-cta" onclick="showPage('register')">Join for Reading↓</span>
+    <div class="scroll-hint">Scroll</div>
+  </section>
+
+  <div class="marquee-strip"><div class="marquee-inner">&nbsp;📖 READ &nbsp;•&nbsp; ✍️ QUIZ &nbsp;•&nbsp; 🏆 WIN &nbsp;•&nbsp; 📜 E-CERTIFICATE FOR ALL &nbsp;•&nbsp; 🌟 WORLD'S FIRST ਪੰਜਾਬੀ READ-A-THON &nbsp;•&nbsp; 📖 READ &nbsp;•&nbsp; ✍️ QUIZ &nbsp;•&nbsp; 🏆 WIN &nbsp;•&nbsp; 📜 E-CERTIFICATE FOR ALL &nbsp;•&nbsp; 🌟 WORLD'S FIRST ਪੰਜਾਬੀ READ-A-THON &nbsp;•&nbsp;</div></div>
+
+  <div class="stats-bar"><div class="stats-inner">
+    <div><div class="stat-num">1-2</div><div class="stat-label">Articles / Week</div></div>
+    <div><div class="stat-num">100%</div><div class="stat-label">Get Certificate</div></div>
+    <div><div class="stat-num">FREE</div><div class="stat-label">To Participate</div></div>
+    <div><div class="stat-num">20</div><div class="stat-label">Max Readings</div></div>
+  </div></div>
+
+  <section class="linktree-section reveal">
+    <div class="container">
+      <p class="section-label">Get Started</p>
+      <h2 class="section-title">Ready to <span>Lead?</span></h2>
+      <div class="linktree-card">
+        <div class="linktree-icon">🌳</div>
+        <p class="linktree-text">All articles, quizzes, and resources at our Linktree.<br><strong>Remember:</strong> Use the same email every time.</p>
+        <a href="https://linktr.ee/abcreaders" class="linktree-btn" target="_blank">Access All Links on Linktree →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="how reveal">
+    <div class="container">
+      <p class="section-label">Simple Process</p>
+      <h2 class="section-title">How It <span>Works</span></h2>
+      <div class="steps-grid">
+        <div class="step-card"><div class="step-num">01</div><div class="step-icon">🔗</div><div class="step-title">Register</div><div class="step-desc">Visit linktr.ee/abcreaders and register. Use the same email always.</div></div>
+        <div class="step-card"><div class="step-num">02</div><div class="step-icon">📖</div><div class="step-title">Read Articles</div><div class="step-desc">1–2 Punjabi articles per week, at your own pace.</div></div>
+        <div class="step-card"><div class="step-num">03</div><div class="step-icon">✍️</div><div class="step-title">Fill Quiz</div><div class="step-desc">Short quiz after each reading using your registered email.</div></div>
+        <div class="step-card"><div class="step-num">04</div><div class="step-icon">🏆</div><div class="step-title">Win & Grow</div><div class="step-desc">Earn your e-certificate and compete for exciting prizes.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="highlights reveal">
+    <div class="container">
+      <p class="section-label">Why Join</p>
+      <h2 class="section-title">Key <span>Highlights</span></h2>
+      <div class="highlights-grid">
+        <div class="highlight-card"><div class="highlight-icon">📰</div><div><div class="highlight-title">Short & Impactful</div><div class="highlight-desc">Curated 1–2 articles weekly — concise, meaningful, and thoughtful.</div></div></div>
+        <div class="highlight-card"><div class="highlight-icon">🧠</div><div><div class="highlight-title">Quiz After Every Read</div><div class="highlight-desc">Reinforce comprehension in a fun, structured way.</div></div></div>
+        <div class="highlight-card"><div class="highlight-icon">📧</div><div><div class="highlight-title">Same Email Always</div><div class="highlight-desc">Track your progress and receive your certificate easily.</div></div></div>
+        <div class="highlight-card"><div class="highlight-icon">🌐</div><div><div class="highlight-title">All on Linktree</div><div class="highlight-desc">One link for everything — linktr.ee/abcreaders</div></div></div>
+        <div class="highlight-card"><div class="highlight-icon">📜</div><div><div class="highlight-title">E-Certificate for All</div><div class="highlight-desc">Every participant gets an official digital certificate.</div></div></div>
+        <div class="highlight-card"><div class="highlight-icon">🎁</div><div><div class="highlight-title">Exciting Prizes</div><div class="highlight-desc">Top readers win prizes! Reading has never been this rewarding.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rewards reveal">
+    <div class="container">
+      <p class="section-label">Rewards</p>
+      <h2 class="section-title">Win <span>Exciting Prizes</span></h2>
+      <div class="rewards-flex">
+        <div class="reward-card gold-tier"><div class="reward-emoji">🥇</div><div class="reward-title">Top Readers</div><div class="reward-desc">Exciting prizes for the most dedicated readers.</div></div>
+        <div class="reward-card silver-tier"><div class="reward-emoji">📜</div><div class="reward-title">E-Certificate</div><div class="reward-desc">Every participant receives an official digital certificate.</div></div>
+        <div class="reward-card bronze-tier"><div class="reward-emoji">⭐</div><div class="reward-title">Recognition</div><div class="reward-desc">Featured shoutouts for outstanding participants.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="certificate-section reveal">
+    <div class="container">
+      <p class="section-label">For Every Participant</p>
+      <h2 class="section-title">Your <span>Certificate</span> Awaits</h2>
+      <div class="cert-box">
+        <div class="cert-title">🎓 Official E-Certificate</div>
+        <p class="cert-desc">Every reader who participates receives an official digital certificate from <strong>Aspirations Building Campaign (ABC)</strong>.<br><br>Share it. Celebrate your love of reading. Inspire others.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">Aspirations Building Campaign</div>
+        <p>Promoting a Reading Culture in Punjab and beyond. World's First ਪੰਜਾਬੀ Read-A-Thon.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a onclick="showPage('home')">🏠 Home</a>
+        <a onclick="showPage('readings')">📖 Readings</a>
+        <a onclick="showPage('instructions')">📋 Instructions</a>
+        <a onclick="showPage('register')">✍️ Register</a>
+        <a onclick="showPage('feedback')">💬 Feedback</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <p>Phone No: (+91) 98557 30199</p>
+        <a href="mailto:punjabireadathon@gmail.com">✉️punjabireadathon@gmail.com</a>
+        <a href="https://linktr.ee/abcreaders" target="_blank">🌳 linktr.ee/abcreaders</a>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="social-links">
+          <a href="https://instagram.com/abcreaders" target="_blank" class="social-btn">📸 Instagram</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">©Aspirations Building Campaign. All rights reserved.</span>
+      <button class="footer-admin-btn" onclick="openLoginModal()">⚙ Admin</button>
+    </div>
+  </footer>
+</div>
+
+<!-- ══ READINGS PAGE ══ -->
+<div id="page-readings" class="page">
+  <div class="page-inner-header">
+    <h2 class="section-title" style="margin-bottom:0.4rem;">All <span>Readings</span></h2>
+    <p style="color:var(--text-muted);font-size:0.92rem;">Download each PDF, read it, then fill the quiz. Readings 1, 6, 11, 16 are compulsory.</p>
+  </div>
+
+  <div id="admin-bar" style="display:none;">
+    <div class="admin-bar">
+      <span>👤 Admin Mode Active</span>
+      <div style="display:flex;gap:0.6rem;">
+        <button class="btn-sm" onclick="openReadingModal()">+ Add Reading</button>
+        <button class="btn-sm-outline" onclick="adminLogout()">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <section></section>
+
+  <div id="readings-grid" class="readings-grid"></div>
+
+  <footer style="background:var(--footer-bg);border-top:1px solid rgba(255,107,0,0.1);text-align:center;padding:1.75rem;">
+    <div style="font-family:'Playfair Display',serif;font-size:1.1rem;background:linear-gradient(90deg,var(--saffron),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.4rem;">ਪੰਜਾਬੀ Read-A-Thon</div>
+    <a href="tel:+919855730199" style="color:var(--saffron);font-size:0.88rem;text-decoration:none;">📞 (+91) 98557 30199</a>
+  </footer>
+</div>
+
+<!-- ══ INSTRUCTIONS PAGE ══ -->
+<div id="page-instructions" class="page">
+  <div class="page-inner-header">
+    <p class="section-label">How to Participate</p>
+    <h2 class="section-title" style="margin-bottom:0.4rem;"><span>Instructions</span></h2>
+    <p style="color:var(--text-muted);font-size:0.92rem;">ਪੜ੍ਹੋ ਤੇ ਅੱਗੇ ਵਧੋ — Read & Grow</p>
+  </div>
+  <div class="inst-grid">
+    <div class="inst-item"><div class="inst-num">1</div><div><div class="inst-punjabi">ਭਾਗ ਲੈਣ ਲਈ ਲਿੰਕ ਤੇ ਰਜਿਸਟਰ ਕਰਨਾ ਜ਼ਰੂਰੀ।</div><div class="inst-english">To participate, must register at <span class="inst-highlight">linktr.ee/abcreaders</span></div></div></div>
+    <div class="inst-item"><div class="inst-num">2</div><div><div class="inst-punjabi">ਠੀਕ ਅਤੇ ਇਕੋ ਹੀ ਈ-ਮੇਲ ਸਭ ਜਗ੍ਹਾ ਵਰਤੋ।</div><div class="inst-english"><span class="inst-highlight">Same correct email every time</span> in all quizzes.</div></div></div>
+    <div class="inst-item"><div class="inst-num">3</div><div><div class="inst-punjabi">ਹਰ ਉਮਰ, ਕਲਾਸ, ਖੇਤਰ ਦੇ ਪਾਠਕ ਸੁਆਗਤ ਹਨ।</div><div class="inst-english">Readers of <span class="inst-highlight">all ages, classes, regions</span> are welcome.</div></div></div>
+    <div class="inst-item"><div class="inst-num">4</div><div><div class="inst-punjabi">ਹਰ ਹਫ਼ਤੇ 1-2 ਰੀਡਿੰਗ ਭੇਜੀਆਂ ਜਾਣਗੀਆਂ।</div><div class="inst-english">Per week <span class="inst-highlight">1–2 readings</span> will be sent.</div></div></div>
+    <div class="inst-item"><div class="inst-num">5</div><div><div class="inst-punjabi">Qualify ਕਰਨ ਲਈ ਘੱਟੋ ਘੱਟ 15 ਰੀਡਿੰਗ ਜ਼ਰੂਰੀ।</div><div class="inst-english">Minimum <span class="inst-highlight">15 Readings must</span>, maximum 20.</div></div></div>
+    <div class="inst-item"><div class="inst-num">6</div><div><div class="inst-punjabi">ਰੀਡਿੰਗ ਨੰ. 1, 6, 11, 16 ਪੜ੍ਹਨੀਆਂ ਜ਼ਰੂਰੀ।</div><div class="inst-english">Readings <span class="inst-highlight">1, 6, 11, 16 are compulsory</span>.</div></div></div>
+    <div class="inst-item"><div class="inst-num">7</div><div><div class="inst-punjabi">ਰੀਡਿੰਗ ਦੇ ਲਿੰਕ linktr.ee/abcreaders ਤੇ ਹਰ ਵੇਲੇ।</div><div class="inst-english">All links at <span class="inst-highlight">linktr.ee/abcreaders</span>. Quiz Form link at end of each Reading.</div></div></div>
+    <div class="inst-item"><div class="inst-num">8</div><div><div class="inst-punjabi">ਸਿਖਿਆਵਾਂ ਵੱਧ ਤੋਂ ਵੱਧ 50 ਸ਼ਬਦਾਂ ਵਿਚ ਪੰਜਾਬੀ ਵਿਚ ਹੀ ਲਿਖੋ।</div><div class="inst-english"><span class="inst-highlight">Max 50 words in Gurmukhi Script</span> only, not Roman.</div></div></div>
+    <div class="inst-item"><div class="inst-num">9</div><div><div class="inst-punjabi">ਚੋਣਵੇਂ Readers ਨੂੰ ਆਨਲਾਈਨ ਰੀਵਿਊ ਲਈ ਬੁਲਾਇਆ ਜਾ ਸਕਦਾ ਹੈ।</div><div class="inst-english">Selected ones can be called for <span class="inst-highlight">Online Review</span>.</div></div></div>
+    <div class="inst-item"><div class="inst-num">10</div><div><div class="inst-punjabi">ਵਧੇਰੇ ਜਾਣਕਾਰੀ ਕੇਵਲ WhatsApp ਰਾਹੀਂ।</div><div class="inst-english">For queries: <span class="inst-highlight">WhatsApp only — 98557 30199</span></div></div></div>
+  </div>
+  <div class="inst-note" style="padding:0 1.5rem;max-width:780px;margin:0 auto 2rem;">💡 <strong>Punjabi Font:</strong> Settings → Keyboard → Manage Keyboard → Languages → Add Keyboard → Search "Punjabi" → Download</div>
+  <div style="text-align:center;padding-bottom:3rem;"><span onclick="showPage('register')" class="hero-cta" style="font-size:0.92rem;padding:0.8rem 2rem;">Register Now →</span></div>
+  <footer style="background:var(--footer-bg);border-top:1px solid rgba(255,107,0,0.1);text-align:center;padding:1.75rem;"><a href="tel:+919855730199" style="color:var(--saffron);font-size:0.88rem;text-decoration:none;">📞 (+91) 98557 30199</a></footer>
+</div>
+
+<!-- ══ REGISTER PAGE ══ -->
+<div id="page-register" class="page iframe-page">
+  <div class="page-inner-header">
+    <h2 class="section-title" style="margin-bottom:0.4rem;">Join the <span>Movement</span></h2>
+    <p style="color:var(--text-muted);font-size:0.92rem;">Fill in the form below to register for the ਪੰਜਾਬੀ Read-A-Thon</p>
+  </div>
+  <div class="iframe-container">
+    <div class="iframe-wrap" id="reg-wrap">
+      <iframe id="reg-iframe"
+        src="https://script.google.com/macros/s/AKfycbzyFQM0DLs7g9AIYN4e2D-sqgakdF2caENTIlEBIWNxoD6ivjMh8nLIDNNAplsXMwYnDw/exec"
+        scrolling="yes"
+        onload="autoResizeIframe(this)">
+      </iframe>
+    </div>
+    <p style="text-align:center;margin-top:1.25rem;font-size:0.82rem;color:var(--text-dim);">📧 Use the same email every time &nbsp;|&nbsp; 📞 WhatsApp: 98557 30199</p>
+    <p style="text-align:center;margin-top:0.5rem;font-size:0.8rem;color:var(--text-dim);">Having trouble? <a href="https://linktr.ee/abcreaders" target="_blank" style="color:var(--saffron);text-decoration:none;">Open Linktree to register →</a></p>
+  </div>
+  <footer style="background:var(--footer-bg);border-top:1px solid rgba(255,107,0,0.1);text-align:center;padding:1.75rem;"><a href="tel:+919855730199" style="color:var(--saffron);font-size:0.88rem;text-decoration:none;">📞 (+91) 98557 30199</a></footer>
+</div>
+
+<!-- ══ FEEDBACK PAGE ══ -->
+<div id="page-feedback" class="page iframe-page">
+  <div class="page-inner-header">
+    <p class="section-label">ਤੁਹਾਡੀ ਰਾਏ</p>
+    <h2 class="section-title" style="margin-bottom:0.4rem;">Share Your <span>Feedback</span></h2>
+    <p style="color:var(--text-muted);font-size:0.92rem;">Help us improve — your thoughts matter to us!</p>
+  </div>
+  <div class="iframe-container">
+    <div class="iframe-wrap">
+      <iframe
+        src="https://docs.google.com/forms/d/e/1FAIpQLSeDqgIH4JpS2_kp90t7xh73Wf41r_bqmQFB0PBAZ8GiCcLNCA/viewform?embedded=true"
+        width="100%"
+        height="820"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0">Loading…</iframe>
+    </div>
+  </div>
+  <footer style="background:var(--footer-bg);border-top:1px solid rgba(255,107,0,0.1);text-align:center;padding:1.75rem;"><a href="tel:+919855730199" style="color:var(--saffron);font-size:0.88rem;text-decoration:none;">📞 (+91) 98557 30199</a></footer>
+</div>
+
+<script>
+// ── ADMIN CREDENTIALS (static – in production move to .env) ──────────────
+const ADMIN_USER = 'readthonadmin';
+const ADMIN_PASS = 're@dingutsh@h$1404';
+let isAdmin = false;
+
+// ── THEME ────────────────────────────────────────────────────────────────
+
+// ── NAVIGATION ───────────────────────────────────────────────────────────
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const n = document.getElementById('nav-' + name);
+  const m = document.getElementById('mob-' + name);
+  if(n) n.classList.add('active');
+  if(m) m.classList.add('active');
+  window.scrollTo(0,0);
+  closeMobileMenu();
+  if(name === 'readings') { renderReadings(); updateAdminBar(); }
+}
+
+function toggleMobileMenu() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+function closeMobile() { closeMobileMenu(); }
+
+// ── IFRAME AUTO-RESIZE (registration form) ───────────────────────────────
+function autoResizeIframe(iframe) {
+  // Try to fit content; fallback to responsive height
+  try {
+    const h = iframe.contentWindow.document.body.scrollHeight;
+    iframe.style.height = (h + 40) + 'px';
+  } catch(e) {
+    // cross-origin: use responsive default
+    setResponsiveIframe(iframe);
+  }
+}
+function setResponsiveIframe(iframe) {
+  const w = iframe.parentElement.offsetWidth;
+  // Google Apps Script pages have roughly 1:1.4 ratio at typical widths
+  iframe.style.height = Math.max(500, Math.min(w * 1.3, 900)) + 'px';
+}
+window.addEventListener('resize', () => {
+  const iframe = document.getElementById('reg-iframe');
+  if(iframe) setResponsiveIframe(iframe);
+});
+// Initial set
+window.addEventListener('DOMContentLoaded', () => {
+  const iframe = document.getElementById('reg-iframe');
+  if(iframe) setResponsiveIframe(iframe);
+});
+
+// ── READINGS DATA ─────────────────────────────────────────────────────────
+const READINGS_KEY = 'abc_readings_v3';
+const defaultReadings = [
+  {
+    num: 1, title: 'ਪੜਾਈ ਵੀ ਜੰਗੇ ਮੈਦਾਨ ਹੈ', author: 'ਡਾ. ਮੋਹਨ ਸਿੰਘ',
+    time: '5 min', compulsory: true,
+    pdf: 'https://drive.google.com/file/d/1vfG0tNsengU3069RNiTgrPdLQaY5SlDV/view?pli=1',
+    quiz: 'https://script.google.com/macros/s/AKfycbwSzzqnY9BT0eNZdCB2m1XUBIQaz9jMUFj1CNn6Ro4au2bcA9Z8pjIV45z8oKlUgUho/exec'
+  },
+  {
+    num: 2, title: 'ਸ਼ੁਕਰਾਨੇ ਦੀ ਜਾਂਚ', author: 'ਡਾ. ਜਸਵੰਤ ਸਿੰਘ ਨੇਕੀ',
+    time: '9 min', compulsory: false,
+    pdf: 'https://drive.google.com/file/d/1YG7K8aaEVl-qskqko852oqp46GCh19Ib/view',
+    quiz: 'https://script.google.com/macros/s/AKfycbxzMFUIlipFg5dLng5BpukYFbjinc5Di8bDq8NcAmFKGbcYyVJbU8VZndYduKbgKTqJ/exec'
+  }
+];
+
+function getReadings() {
+  try { const s = localStorage.getItem(READINGS_KEY); return s ? JSON.parse(s) : [...defaultReadings]; }
+  catch(e) { return [...defaultReadings]; }
+}
+function saveReadingsData(arr) {
+  try { localStorage.setItem(READINGS_KEY, JSON.stringify(arr)); } catch(e) {}
+}
+
+function renderReadings() {
+  const grid = document.getElementById('readings-grid');
+  const readings = getReadings().sort((a,b) => a.num - b.num);
+  if(!readings.length) { grid.innerHTML = '<div class="no-readings">No readings added yet. Check back soon!</div>'; return; }
+  grid.innerHTML = readings.map((r,i) => `
+    <div class="reading-card">
+      <div class="reading-card-top">
+        <div class="reading-num">${String(r.num).padStart(2,'0')}</div>
+        <div>
+          <span class="reading-badge ${r.compulsory?'compulsory-badge':''}">${r.compulsory?'⭐ Compulsory':'Reading'}</span>
+          ${r.time?`<div class="reading-time" style="margin-top:0.35rem;">⏱ ${r.time}</div>`:''}
+        </div>
+      </div>
+      <div class="reading-card-body">
+        <div class="reading-title">${r.title}</div>
+        ${r.author?`<div class="reading-author">— ${r.author}</div>`:''}
+        <div class="reading-card-actions">
+          ${r.pdf?`<a class="btn-dl" href="${r.pdf}" target="_blank">📥 Download</a>`:''}
+          ${r.quiz?`<a class="btn-quiz" href="${r.quiz}" target="_blank">✍️ Quiz</a>`:''}
+          ${isAdmin?`<button class="btn-quiz" style="color:#ff7070;border-color:rgba(255,100,100,0.4);" onclick="deleteReading(${i})">🗑</button>`:''}
+        </div>
+        ${isAdmin?`<button style="margin-top:0.6rem;width:100%;background:transparent;color:var(--text-dim);border:1px dashed rgba(255,255,255,0.15);border-radius:8px;padding:0.4rem;font-size:0.78rem;cursor:pointer;" onclick="editReading(${i})">✏️ Edit</button>`:''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateAdminBar() {
+  document.getElementById('admin-bar').style.display = isAdmin ? 'block' : 'none';
+}
+
+// ── ADMIN AUTH ────────────────────────────────────────────────────────────
+function openLoginModal() {
+  document.getElementById('login-modal').classList.add('open');
+  document.getElementById('login-user').value = '';
+  document.getElementById('login-pass').value = '';
+  document.getElementById('login-error').style.display = 'none';
+}
+function closeLoginModal() {
+  document.getElementById('login-modal').classList.remove('open');
+}
+function doLogin() {
+  const u = document.getElementById('login-user').value.trim();
+  const p = document.getElementById('login-pass').value;
+  if(u === ADMIN_USER && p === ADMIN_PASS) {
+    isAdmin = true;
+    closeLoginModal();
+    showPage('readings');
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+  }
+}
+function adminLogout() {
+  isAdmin = false;
+  updateAdminBar();
+  renderReadings();
+}
+// Allow Enter key in login
+document.addEventListener('keydown', e => {
+  if(e.key === 'Enter' && document.getElementById('login-modal').classList.contains('open')) doLogin();
+});
+
+// ── READING MODAL ─────────────────────────────────────────────────────────
+function openReadingModal(editIdx = -1) {
+  if(!isAdmin) return;
+  document.getElementById('r-edit-index').value = editIdx;
+  if(editIdx >= 0) {
+    const r = getReadings().sort((a,b)=>a.num-b.num)[editIdx];
+    document.getElementById('modal-title').textContent = '✏️ Edit Reading';
+    document.getElementById('r-num').value = r.num;
+    document.getElementById('r-title').value = r.title;
+    document.getElementById('r-author').value = r.author||'';
+    document.getElementById('r-time').value = r.time||'';
+    document.getElementById('r-pdf').value = r.pdf||'';
+    document.getElementById('r-quiz').value = r.quiz||'';
+    document.getElementById('r-compulsory').value = r.compulsory?'true':'false';
+  } else {
+    document.getElementById('modal-title').textContent = '📁 Add New Reading';
+    ['r-num','r-title','r-author','r-time','r-pdf','r-quiz'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('r-compulsory').value = 'false';
+  }
+  document.getElementById('reading-modal').classList.add('open');
+}
+function closeReadingModal() {
+  document.getElementById('reading-modal').classList.remove('open');
+}
+function editReading(idx) { openReadingModal(idx); }
+function deleteReading(idx) {
+  if(!isAdmin) return;
+  if(!confirm('Delete this reading?')) return;
+  const arr = getReadings().sort((a,b)=>a.num-b.num);
+  arr.splice(idx,1);
+  saveReadingsData(arr);
+  renderReadings();
+}
+function saveReading() {
+  if(!isAdmin) return;
+  const num = parseInt(document.getElementById('r-num').value);
+  const title = document.getElementById('r-title').value.trim();
+  if(!num||!title) { alert('Please enter at least a number and title.'); return; }
+  const entry = {
+    num, title,
+    author: document.getElementById('r-author').value.trim(),
+    time: document.getElementById('r-time').value.trim(),
+    pdf: document.getElementById('r-pdf').value.trim(),
+    quiz: document.getElementById('r-quiz').value.trim(),
+    compulsory: document.getElementById('r-compulsory').value === 'true'
+  };
+  const arr = getReadings();
+  const editIdx = parseInt(document.getElementById('r-edit-index').value);
+  const sorted = arr.sort((a,b)=>a.num-b.num);
+  if(editIdx >= 0) {
+    const original = sorted[editIdx];
+    const realIdx = arr.findIndex(r => r.num === original.num && r.title === original.title);
+    if(realIdx >= 0) arr[realIdx] = entry; else arr.push(entry);
+  } else {
+    const existing = arr.findIndex(r => r.num === num);
+    if(existing >= 0) arr[existing] = entry; else arr.push(entry);
+  }
+  saveReadingsData(arr);
+  renderReadings();
+  closeReadingModal();
+}
+
+// ── SCROLL REVEAL ─────────────────────────────────────────────────────────
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// Initial render
+renderReadings();
+</script>
+</body>
+</html>
